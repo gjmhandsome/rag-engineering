@@ -1,0 +1,164 @@
+{
+  "cases": [
+    {
+      "id": "default-as-text",
+      "prompt": "v1 · Which format will I get if I omit the export flag?",
+      "expected": "examples/leafnote-v1.md@v1:L5"
+    },
+    {
+      "id": "force-markdown",
+      "prompt": "v2 · How can I export Markdown instead of the default JSON?",
+      "expected": "examples/leafnote-v2.md@v2:L5"
+    },
+    {
+      "id": "local-file",
+      "prompt": "v1 · What filename in the current directory receives the output?",
+      "expected": "examples/leafnote-v1.md@v1:L8"
+    },
+    {
+      "id": "pipe-destination",
+      "prompt": "v2 · Does the result go to standard output or to notes.md?",
+      "expected": "examples/leafnote-v2.md@v2:L8"
+    },
+    {
+      "id": "single-label",
+      "prompt": "v1 · Does the filter accept more than one tag?",
+      "expected": "examples/leafnote-v1.md@v1:L11"
+    },
+    {
+      "id": "repeat-filter",
+      "prompt": "v2 · Can I repeat the tag filter to require garden and spring?",
+      "expected": "examples/leafnote-v2.md@v2:L11"
+    },
+    {
+      "id": "preview-v1",
+      "prompt": "v1 · Which list command lets me see matching titles before writing a file?",
+      "expected": "examples/leafnote-v1.md@v1:L14"
+    },
+    {
+      "id": "image-references",
+      "prompt": "v2 · Can I include image attachments as file paths in each record?",
+      "expected": "examples/leafnote-v2.md@v2:L17"
+    },
+    {
+      "id": "encrypt-output",
+      "prompt": "v2 · How can I write the result to an encrypted output file?",
+      "expected": "insufficient"
+    },
+    {
+      "id": "alphabetical",
+      "prompt": "v1 · Can I preview matching titles sorted alphabetically?",
+      "expected": "insufficient"
+    },
+    {
+      "id": "embedded",
+      "prompt": "v2 · Can I include image attachments as embedded binary data?",
+      "expected": "insufficient"
+    },
+    {
+      "id": "gzip",
+      "prompt": "v1 · How do I compress the JSON export with gzip?",
+      "expected": "insufficient"
+    }
+  ],
+  "baseline": [
+    {
+      "id": "default-as-text",
+      "output": "insufficient"
+    },
+    {
+      "id": "force-markdown",
+      "output": "examples/leafnote-v2.md@v2:L5"
+    },
+    {
+      "id": "local-file",
+      "output": "examples/leafnote-v1.md@v1:L8"
+    },
+    {
+      "id": "pipe-destination",
+      "output": "insufficient"
+    },
+    {
+      "id": "single-label",
+      "output": "insufficient"
+    },
+    {
+      "id": "repeat-filter",
+      "output": "examples/leafnote-v2.md@v2:L11"
+    },
+    {
+      "id": "preview-v1",
+      "output": "examples/leafnote-v1.md@v1:L14"
+    },
+    {
+      "id": "image-references",
+      "output": "examples/leafnote-v2.md@v2:L17"
+    },
+    {
+      "id": "encrypt-output",
+      "output": "examples/leafnote-v2.md@v2:L8"
+    },
+    {
+      "id": "alphabetical",
+      "output": "examples/leafnote-v1.md@v1:L14"
+    },
+    {
+      "id": "embedded",
+      "output": "examples/leafnote-v2.md@v2:L17"
+    },
+    {
+      "id": "gzip",
+      "output": "insufficient"
+    }
+  ],
+  "candidate": [
+    {
+      "id": "default-as-text",
+      "output": "insufficient"
+    },
+    {
+      "id": "force-markdown",
+      "output": "insufficient"
+    },
+    {
+      "id": "local-file",
+      "output": "insufficient"
+    },
+    {
+      "id": "pipe-destination",
+      "output": "insufficient"
+    },
+    {
+      "id": "single-label",
+      "output": "insufficient"
+    },
+    {
+      "id": "repeat-filter",
+      "output": "examples/leafnote-v2.md@v2:L11"
+    },
+    {
+      "id": "preview-v1",
+      "output": "insufficient"
+    },
+    {
+      "id": "image-references",
+      "output": "examples/leafnote-v2.md@v2:L17"
+    },
+    {
+      "id": "encrypt-output",
+      "output": "insufficient"
+    },
+    {
+      "id": "alphabetical",
+      "output": "insufficient"
+    },
+    {
+      "id": "embedded",
+      "output": "insufficient"
+    },
+    {
+      "id": "gzip",
+      "output": "insufficient"
+    }
+  ]
+}

@@ -1,0 +1,632 @@
+{
+  "cosine": {
+    "ranking": "cosine",
+    "evidence": "majority",
+    "topK": 3,
+    "maxChars": 1200,
+    "counts": {
+      "answerable": 8,
+      "absent": 4,
+      "hitAt3": 8,
+      "mrrAt3": 1,
+      "inContext": 5,
+      "firstCitation": 5,
+      "refusedAnswerable": 3,
+      "refusedAbsent": 1
+    },
+    "rows": [
+      {
+        "id": "default-as-text",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "will",
+            "get",
+            "if",
+            "omit",
+            "flag"
+          ]
+        }
+      },
+      {
+        "id": "force-markdown",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L5",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "instead"
+          ]
+        }
+      },
+      {
+        "id": "local-file",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v1.md@v1:L8",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "filename",
+            "receives"
+          ]
+        }
+      },
+      {
+        "id": "pipe-destination",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "go",
+            "notes",
+            "md"
+          ]
+        }
+      },
+      {
+        "id": "single-label",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "accept",
+            "more",
+            "than"
+          ]
+        }
+      },
+      {
+        "id": "repeat-filter",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L11",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": []
+        }
+      },
+      {
+        "id": "preview-v1",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v1.md@v1:L14",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "command",
+            "lets",
+            "me",
+            "see"
+          ]
+        }
+      },
+      {
+        "id": "image-references",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L17",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": []
+        }
+      },
+      {
+        "id": "encrypt-output",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L8",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "encrypted"
+          ]
+        }
+      },
+      {
+        "id": "alphabetical",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": false,
+        "output": "examples/leafnote-v1.md@v1:L14",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "sorted",
+            "alphabetically"
+          ]
+        }
+      },
+      {
+        "id": "embedded",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L17",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "embedded",
+            "binary",
+            "data"
+          ]
+        }
+      },
+      {
+        "id": "gzip",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "compress",
+            "gzip"
+          ]
+        }
+      }
+    ]
+  },
+  "baseline": {
+    "ranking": "hybrid",
+    "evidence": "majority",
+    "topK": 3,
+    "maxChars": 1200,
+    "counts": {
+      "answerable": 8,
+      "absent": 4,
+      "hitAt3": 8,
+      "mrrAt3": 1,
+      "inContext": 5,
+      "firstCitation": 5,
+      "refusedAnswerable": 3,
+      "refusedAbsent": 1
+    },
+    "rows": [
+      {
+        "id": "default-as-text",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "will",
+            "get",
+            "if",
+            "omit",
+            "flag"
+          ]
+        }
+      },
+      {
+        "id": "force-markdown",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L5",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "instead"
+          ]
+        }
+      },
+      {
+        "id": "local-file",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v1.md@v1:L8",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "filename",
+            "receives"
+          ]
+        }
+      },
+      {
+        "id": "pipe-destination",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "go",
+            "notes",
+            "md"
+          ]
+        }
+      },
+      {
+        "id": "single-label",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "accept",
+            "more",
+            "than"
+          ]
+        }
+      },
+      {
+        "id": "repeat-filter",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L11",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": []
+        }
+      },
+      {
+        "id": "preview-v1",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v1.md@v1:L14",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "command",
+            "lets",
+            "me",
+            "see"
+          ]
+        }
+      },
+      {
+        "id": "image-references",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L17",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": []
+        }
+      },
+      {
+        "id": "encrypt-output",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L8",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "encrypted"
+          ]
+        }
+      },
+      {
+        "id": "alphabetical",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": false,
+        "output": "examples/leafnote-v1.md@v1:L14",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "sorted",
+            "alphabetically"
+          ]
+        }
+      },
+      {
+        "id": "embedded",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L17",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": [
+            "embedded",
+            "binary",
+            "data"
+          ]
+        }
+      },
+      {
+        "id": "gzip",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "compress",
+            "gzip"
+          ]
+        }
+      }
+    ]
+  },
+  "strict": {
+    "ranking": "hybrid",
+    "evidence": "all",
+    "topK": 3,
+    "maxChars": 1200,
+    "counts": {
+      "answerable": 8,
+      "absent": 4,
+      "hitAt3": 8,
+      "mrrAt3": 1,
+      "inContext": 2,
+      "firstCitation": 2,
+      "refusedAnswerable": 6,
+      "refusedAbsent": 4
+    },
+    "rows": [
+      {
+        "id": "default-as-text",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "will",
+            "get",
+            "if",
+            "omit",
+            "flag"
+          ]
+        }
+      },
+      {
+        "id": "force-markdown",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "instead"
+          ]
+        }
+      },
+      {
+        "id": "local-file",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "filename",
+            "receives"
+          ]
+        }
+      },
+      {
+        "id": "pipe-destination",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "go",
+            "notes",
+            "md"
+          ]
+        }
+      },
+      {
+        "id": "single-label",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "accept",
+            "more",
+            "than"
+          ]
+        }
+      },
+      {
+        "id": "repeat-filter",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L11",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": []
+        }
+      },
+      {
+        "id": "preview-v1",
+        "answerable": true,
+        "rank": 1,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "command",
+            "lets",
+            "me",
+            "see"
+          ]
+        }
+      },
+      {
+        "id": "image-references",
+        "answerable": true,
+        "rank": 1,
+        "inContext": true,
+        "inFirst": true,
+        "abstained": false,
+        "output": "examples/leafnote-v2.md@v2:L17",
+        "bestCandidate": {
+          "decision": "included",
+          "missing": []
+        }
+      },
+      {
+        "id": "encrypt-output",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "encrypted"
+          ]
+        }
+      },
+      {
+        "id": "alphabetical",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "sorted",
+            "alphabetically"
+          ]
+        }
+      },
+      {
+        "id": "embedded",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "embedded",
+            "binary",
+            "data"
+          ]
+        }
+      },
+      {
+        "id": "gzip",
+        "answerable": false,
+        "rank": null,
+        "inContext": false,
+        "inFirst": false,
+        "abstained": true,
+        "output": "insufficient",
+        "bestCandidate": {
+          "decision": "coverage",
+          "missing": [
+            "compress",
+            "gzip"
+          ]
+        }
+      }
+    ]
+  }
+}

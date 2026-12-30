@@ -1,4 +1,4 @@
-import type { Chunk, Hit, SourceDocument } from './types.ts';
+import type { Chunk, Hit, Query, SourceDocument } from './types.ts';
 
 const stopWords = new Set(
   'a an the to of for in on at by from with and or i my we you how what where when which why can do does is are be'.split(' '),
@@ -39,6 +39,8 @@ function counts(text: string): Vector {
   return vector;
 }
 
+export const terms = (text: string) => [...counts(text).keys()];
+
 /** Apply sublinear TF, smoothed IDF and L2 normalization to a fresh count vector. */
 function normalize(vector: Vector, frequencies: Vector, size: number): void {
   let squared = 0;
@@ -73,7 +75,7 @@ export class VersionIndex {
     for (const row of this.#rows) normalize(row.vector, this.#frequencies, this.#rows.length);
   }
 
-  search(question: string, topK: number): Hit[] {
+  search(question: string, topK: number, ranking: Query['ranking'] = 'hybrid'): Hit[] {
     const query = counts(question);
     if (!query.size) return [];
     normalize(query, this.#frequencies, this.#rows.length);
@@ -90,7 +92,7 @@ export class VersionIndex {
       if (!matched) continue;
       const cosine = Math.min(1, dot);
       const coverage = matched / query.size;
-      hits.push({ ...chunk, cosine, coverage, score: 0.7 * cosine + 0.3 * coverage });
+      hits.push({ ...chunk, cosine, coverage, score: ranking === 'cosine' ? cosine : 0.7 * cosine + 0.3 * coverage });
     }
     hits.sort((a, b) => b.score - a.score ||
       (a.file === b.file ? a.startLine - b.startLine : a.file < b.file ? -1 : 1));

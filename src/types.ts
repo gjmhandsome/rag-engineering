@@ -15,6 +15,8 @@ export interface Query {
   readonly question: string;
   readonly version: string;
   readonly topK?: number;
+  readonly ranking?: 'hybrid' | 'cosine';
+  readonly evidence?: 'majority' | 'all';
   /** Total length of the serialized context, including labels and separators. */
   readonly maxChars?: number;
 }
@@ -30,6 +32,19 @@ export interface Answer {
   readonly answer: string;
   readonly citations: readonly Chunk[];
   readonly context: string;
+}
+
+export interface Decision {
+  readonly hit: Hit;
+  readonly matched: readonly string[];
+  readonly missing: readonly string[];
+  readonly decision: 'included' | 'coverage' | 'budget';
+}
+
+export interface Inspection {
+  readonly terms: readonly string[];
+  readonly candidates: readonly Decision[];
+  readonly result: Answer;
 }
 
 export interface EvalCase {

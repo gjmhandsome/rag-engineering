@@ -4,6 +4,21 @@
 
 This TypeScript project lets you inspect the retrieval and context stages of retrieval-augmented generation (RAG). Choose a version, inspect how passages rank and check an extractive answer against its source lines. The demo runs offline with no model, API key or database. Leafnote is a fictional command-line notebook created for this exercise.
 
+## Would a stricter filter help?
+
+In a [second set of twelve questions](experiments/holdout/README.md), two evidence rules both scored **6/12**. Requiring all terms stopped three unsupported answers and lost three supported ones. Both rankings found all eight target lines at rank one. The trouble started after retrieval.
+
+Use your own Markdown files or try this question on the v2 manual. Node.js 24.12+ is enough.
+
+```sh
+node inspect.ts --version v2 --question "Can I include image attachments as thumbnails?" examples/leafnote-v2.md
+node inspect.ts --version v2 --question "Can I include image attachments as thumbnails?" --all examples/leafnote-v2.md
+```
+
+Four of five terms match. The inspector lists the missing term, **thumbnails**. With the default policy the file-path passage is included. With `--all` it is refused. The inspector reports missing terms even when a passage is accepted.
+
+For your own edition, supply 1–32 UTF-8 text files with unique basenames, up to 2 MiB combined. Use `--ranking cosine` to remove the coverage weight, `--top 5` to inspect more candidates, `--limit 600` to change the context budget, or `--json` for candidates, decisions and citations. Text uses UTF-16 code units for this budget. The JSON output includes source passages. Review it before sharing. Exit 0 includes an honest refusal. Invalid input exits with 2.
+
 ## Try both versions
 
 Use Node.js 24.12+ with native TypeScript support. Run the following commands from a terminal.
@@ -100,7 +115,7 @@ node examples/demo.ts v2 "Can I include image attachments as thumbnails?"
 
 The in-memory index scans passages in a single edition. Exact word matching can miss paraphrases, and a passage can share words with a question while leaving a crucial condition unanswered. Read the cited lines before relying on an answer.
 
-Next, freeze a larger set of held-out paraphrases and missing-evidence questions. Compare the current ranking with cosine alone on the same corpus, then check whether a second retrieval method improves recall without increasing unsupported answers.
+The [frozen follow-up](experiments/holdout/README.md) found no difference between the two rankings on this small corpus. The next useful test is an independently labelled corpus that distinguishes a missing requirement from conversational wording.
 
 [AgentLab](https://github.com/gjmhandsome/agentlab) explores orchestration and approval. This project runs independently. A future AgentLab tool could accept a version and question, then return the passages and their source coordinates for review.
 

@@ -17,6 +17,8 @@
   },
   "include": [
     "src/**/*.ts",
-    "examples/**/*.ts"
+    "examples/**/*.ts",
+    "experiments/**/*.ts",
+    "inspect.ts"
   ]
 }

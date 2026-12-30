@@ -1,5 +1,5 @@
-import { VersionIndex } from './retrieval.ts';
-import type { Answer, Chunk, EvalCase, Hit, Metrics, Query, SourceDocument } from './types.ts';
+import { terms, VersionIndex } from './retrieval.ts';
+import type { Answer, Chunk, Decision, EvalCase, Hit, Inspection, Metrics, Query, SourceDocument } from './types.ts';
 export type * from './types.ts';
 
 function label(value: string): void {
@@ -28,33 +28,50 @@ export class RagSystem {
     for (const [version, group] of groups) this.#versions.set(version, new VersionIndex(group));
   }
 
-  search({ question, version, topK = 3, maxChars = 1200 }: Query): readonly Hit[] {
+  search({ question, version, topK = 3, maxChars = 1200, ranking = 'hybrid', evidence = 'majority' }: Query): readonly Hit[] {
     label(version);
     positive(topK);
     positive(maxChars);
     if (typeof question !== 'string' || !question.trim()) throw new TypeError('Expected a question');
-    return this.#versions.get(version)?.search(question, topK) ?? [];
+    if (ranking !== 'hybrid' && ranking !== 'cosine') throw new TypeError('Unknown ranking');
+    if (evidence !== 'majority' && evidence !== 'all') throw new TypeError('Unknown evidence rule');
+    return this.#versions.get(version)?.search(question, topK, ranking) ?? [];
   }
 
   ask(query: Query): Answer {
+    return this.inspect(query).result;
+  }
+
+  inspect(query: Query): Inspection {
+    const hits = this.search(query);
+    const requested = terms(query.question);
     const budget = query.maxChars ?? 1200;
     const citations: Chunk[] = [];
+    const candidates: Decision[] = [];
     let context = '';
-    for (const { file, version, startLine, endLine, text, coverage } of this.search(query)) {
-      if (coverage <= 0.5) continue;
+    for (const hit of hits) {
+      const { file, version, startLine, endLine, text, coverage } = hit;
+      const present = new Set(terms(text));
+      const matched = requested.filter(t => present.has(t));
+      const missing = requested.filter(t => !present.has(t));
+      const enough = query.evidence === 'all' ? coverage === 1 : coverage > 0.5;
       const block = `[${file}@${version}:L${startLine}-L${endLine}]\n${text}`;
       const separator = context ? '\n\n' : '';
       // Skip a long passage intact. A shorter, lower-ranked one may still fit.
-      if (context.length + separator.length + block.length > budget) continue;
+      const fits = context.length + separator.length + block.length <= budget;
+      const decision = !enough ? 'coverage' : fits ? 'included' : 'budget';
+      candidates.push({ hit, matched, missing, decision });
+      if (decision !== 'included') continue;
       context += separator + block;
       citations.push({ file, version, startLine, endLine, text });
     }
     const best = citations[0];
-    if (!best) {
-      return { status: 'insufficient', answer: 'Insufficient evidence in the selected version and context budget.',
-        citations, context };
-    }
-    return { status: 'answered', answer: best.text, citations, context };
+    const result: Answer = {
+      status: best ? 'answered' : 'insufficient',
+      answer: best?.text ?? 'Insufficient evidence in the selected version and context budget.',
+      citations, context,
+    };
+    return { terms: requested, candidates, result };
   }
 
   evaluate(cases: readonly EvalCase[], k = 3): Metrics {
