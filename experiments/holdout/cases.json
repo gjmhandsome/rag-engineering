@@ -1,0 +1,14 @@
+[
+  {"id":"default-as-text","version":"v1","question":"Which format will I get if I omit the export flag?","expected":{"file":"examples/leafnote-v1.md","line":5}},
+  {"id":"force-markdown","version":"v2","question":"How can I export Markdown instead of the default JSON?","expected":{"file":"examples/leafnote-v2.md","line":5}},
+  {"id":"local-file","version":"v1","question":"What filename in the current directory receives the output?","expected":{"file":"examples/leafnote-v1.md","line":8}},
+  {"id":"pipe-destination","version":"v2","question":"Does the result go to standard output or to notes.md?","expected":{"file":"examples/leafnote-v2.md","line":8}},
+  {"id":"single-label","version":"v1","question":"Does the filter accept more than one tag?","expected":{"file":"examples/leafnote-v1.md","line":11}},
+  {"id":"repeat-filter","version":"v2","question":"Can I repeat the tag filter to require garden and spring?","expected":{"file":"examples/leafnote-v2.md","line":11}},
+  {"id":"preview-v1","version":"v1","question":"Which list command lets me see matching titles before writing a file?","expected":{"file":"examples/leafnote-v1.md","line":14}},
+  {"id":"image-references","version":"v2","question":"Can I include image attachments as file paths in each record?","expected":{"file":"examples/leafnote-v2.md","line":17}},
+  {"id":"encrypt-output","version":"v2","question":"How can I write the result to an encrypted output file?","expected":null},
+  {"id":"alphabetical","version":"v1","question":"Can I preview matching titles sorted alphabetically?","expected":null},
+  {"id":"embedded","version":"v2","question":"Can I include image attachments as embedded binary data?","expected":null},
+  {"id":"gzip","version":"v1","question":"How do I compress the JSON export with gzip?","expected":null}
+]
