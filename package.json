@@ -1,0 +1,21 @@
+{
+  "name": "rag-engineering",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Version-aware document retrieval, reranking and citation evaluation in TypeScript.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24.12"
+  },
+  "scripts": {
+    "demo": "node examples/demo.ts",
+    "check": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "npm run check && npm test && npm run demo"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3"
+  }
+}
